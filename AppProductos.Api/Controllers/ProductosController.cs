@@ -159,15 +159,110 @@ public async Task<ActionResult<Producto>> Crear(
         Stock = productoDto.Stock
     }; // Construye el objeto producto que se devolverá al cliente.
 
-    return Created(
-    $"/api/productos/{producto.Id}",
-    producto // Devuelve la respuesta HTTP 201 con la ubicación del nuevo recurso y el objeto producto creado.
+    return CreatedAtAction(
+    nameof(ObtenerPorId),
+    new { id = producto.Id },
+    producto
+// Devuelve la respuesta HTTP 201 con la ubicación del nuevo recurso y el objeto producto creado.
 ); // Responde HTTP 201 con el producto creado.
 }
 
 
+[HttpPut("{id}")]
+public async Task<ActionResult<Producto>> Actualizar(
+    int id,
+    [FromBody] ActualizarProductoDto productoDto)
+{
+    await using var connection =
+        new SqlConnection(_connectionString);
+
+    await using var command =
+        new SqlCommand(
+            "dbo.USP_Producto_Actualizar",
+            connection);
+
+    command.CommandType = CommandType.StoredProcedure;
+
+    command.Parameters.Add(
+        new SqlParameter("@Id", SqlDbType.Int)
+        {
+            Value = id
+        });
+
+    command.Parameters.Add(
+        new SqlParameter("@Nombre", SqlDbType.VarChar, 100)
+        {
+            Value = productoDto.Nombre
+        });
+
+    command.Parameters.Add(
+        new SqlParameter("@Precio", SqlDbType.Decimal)
+        {
+            Precision = 10,
+            Scale = 2,
+            Value = productoDto.Precio
+        });
+
+    command.Parameters.Add(
+        new SqlParameter("@Stock", SqlDbType.Int)
+        {
+            Value = productoDto.Stock
+        });
+
+    await connection.OpenAsync();
+
+    var resultado = await command.ExecuteScalarAsync();
+
+    var filasAfectadas = Convert.ToInt32(resultado);
+
+    if (filasAfectadas == 0)
+    {
+        return NotFound();
+    }
+
+    var producto = new Producto
+    {
+        Id = id,
+        Nombre = productoDto.Nombre,
+        Precio = productoDto.Precio,
+        Stock = productoDto.Stock
+    };
+
+    return Ok(producto);
+}
 
 
+[HttpDelete("{id}")]
+public async Task<IActionResult> Eliminar(int id)
+{
+    await using var connection =
+        new SqlConnection(_connectionString);
+
+    await using var command =
+        new SqlCommand(
+            "dbo.USP_Producto_Eliminar",
+            connection);
+
+    command.CommandType = CommandType.StoredProcedure;
+
+    command.Parameters.Add(
+        new SqlParameter("@Id", SqlDbType.Int)
+        {
+            Value = id
+        });
+
+    await connection.OpenAsync();
+
+    var filasAfectadas =
+        await command.ExecuteNonQueryAsync();
+
+    if (filasAfectadas == 0)
+    {
+        return NotFound();
+    }
+
+    return NoContent();
+}
 
 
 }

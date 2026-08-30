@@ -1,23 +1,231 @@
-<h1>Productos</h1>
+<div class="page">
 
-<table>
-  <thead>
-    <tr>
-      <th>Id</th>
-      <th>Nombre</th>
-      <th>Precio</th>
-      <th>Stock</th>
-    </tr>
-  </thead>
+  <header class="header">
+    <div>
+      <span class="eyebrow">GESTIÓN DE INVENTARIO</span>
+      <h1>Productos</h1>
+      <p>Administra los productos disponibles en el sistema.</p>
+    </div>
+  </header>
 
-  <tbody>
-    @for (producto of productos; track producto.id) {
-      <tr>
-        <td>{{ producto.id }}</td>
-        <td>{{ producto.nombre }}</td>
-        <td>{{ producto.precio }}</td>
-        <td>{{ producto.stock }}</td>
-      </tr>
+
+  <section class="card">
+
+    <div class="card-title">
+  <div>
+
+    @if (idEditando() === null) {
+
+      <h2>Nuevo producto</h2>
+      <p>Ingresa la información del producto.</p>
+
+    } @else {
+
+      <h2>Editar producto</h2>
+      <p>Modifica la información seleccionada.</p>
+
     }
-  </tbody>
-</table>
+
+  </div>
+    </div>
+
+    <form
+      class="form"
+      (ngSubmit)="guardarProducto()">
+
+      <div class="field">
+        <label for="nombre">Nombre</label>
+
+        <input
+          id="nombre"
+          name="nombre"
+          type="text"
+          placeholder="Ej. Agua mineral"
+          [(ngModel)]="productoFormulario.nombre"
+          required
+        >
+      </div>
+
+
+      <div class="field">
+        <label for="precio">Precio</label>
+
+        <input
+          id="precio"
+          name="precio"
+          type="number"
+          min="0.01"
+          step="0.01"
+          [(ngModel)]="productoFormulario.precio"
+          required
+        >
+      </div>
+
+
+      <div class="field">
+        <label for="stock">Stock</label>
+
+        <input
+          id="stock"
+          name="stock"
+          type="number"
+          min="0"
+          [(ngModel)]="productoFormulario.stock"
+          required
+        >
+      </div>
+
+
+<div class="form-actions">
+
+  <button
+    type="submit"
+    class="primary-button">
+
+    @if (idEditando() === null) {
+      Agregar producto
+    } @else {
+      Guardar cambios
+    }
+
+  </button>
+
+  @if (idEditando() !== null) {
+
+    <button
+      type="button"
+      class="secondary-button"
+      (click)="cancelarEdicion()">
+
+      Cancelar
+
+    </button>
+
+  }
+
+</div>
+
+    </form>
+
+    @if (mensaje()) {
+      <p class="message">
+        {{ mensaje() }}
+      </p>
+    }
+
+  </section>
+
+
+  <section class="card">
+
+    <div class="card-title">
+      <div>
+        <h2>Inventario</h2>
+        <p>{{ productos().length }} productos registrados</p>
+      </div>
+    </div>
+
+
+    @if (cargando()) {
+
+      <div class="empty">
+        Cargando productos...
+      </div>
+
+    } @else {
+
+      <div class="table-container">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Acciones</th>
+
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (
+              producto of productos();
+              track producto.id
+            ) {
+
+              <tr>
+                <td class="id">
+                  #{{ producto.id }}
+                </td>
+
+                <td class="product-name">
+                  {{ producto.nombre }}
+                </td>
+
+                <td>
+                  ${{ producto.precio }}
+                </td>
+
+                <td>
+                  <span
+                    class="stock"
+                    [class.stock-low]="producto.stock < 10">
+
+                    {{ producto.stock }}
+
+                  </span>
+                </td>
+
+                <td>
+                  <div class="actions">
+
+                    <button
+                      type="button"
+                      class="edit-button"
+                      (click)="editarProducto(producto)">
+
+                      Editar
+
+                    </button>
+
+                    <button
+                      type="button"
+                      class="delete-button"
+                      (click)="eliminarProducto(producto)">
+
+                      Eliminar
+
+                    </button>
+
+                  </div>
+                </td>
+              </tr>
+
+            } @empty {
+
+              <tr>
+                <td
+                  colspan="5"
+                  class="empty">
+
+                  No existen productos registrados.
+
+                </td>
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

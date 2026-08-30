@@ -17,7 +17,6 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Mantiene Swagger y los endpoints bajo el mismo origen HTTPS.
 app.UseHttpsRedirection();
 
 if (app.Environment.IsDevelopment())

@@ -3,7 +3,6 @@ using AppProductos.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using AppProductos.Api.DTOs;
-
 namespace AppProductos.Api.Controllers;
 
 [ApiController]

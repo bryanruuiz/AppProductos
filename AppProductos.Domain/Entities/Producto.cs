@@ -1,4 +1,4 @@
-namespace AppProductos.Api.Models;
+namespace AppProductos.Domain.Entities;
 
 public class Producto
 {
@@ -9,5 +9,4 @@ public class Producto
     public decimal Precio { get; set; }
 
     public int Stock { get; set; }
- 
 }

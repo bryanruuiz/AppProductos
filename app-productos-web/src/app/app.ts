@@ -92,14 +92,17 @@ export class App implements OnInit {
 
         error: (error) => {
 
-          console.error(
-            'Error creando producto',
-            error
-          );
+  console.error(
+    'Error creando producto',
+    error
+  );
 
-          this.mensaje.set(
-            'No fue posible crear el producto'
-          );
+  const mensaje =
+    error.error?.detail
+    ?? 'No fue posible crear el producto';
+
+     this.mensaje.set(mensaje);
+
         }
 
       });

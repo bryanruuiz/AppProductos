@@ -13,4 +13,9 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\AppProductos.Application\AppProductos.Application.csproj" />
+    <ProjectReference Include="..\AppProductos.Infrastructure\AppProductos.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -1,6 +1,26 @@
+using AppProductos.Application.Interfaces;
+using AppProductos.Application.Services;
+using AppProductos.Infrastructure.Repositories;
+using AppProductos.Api.Exceptions;
+
+
 var builder = WebApplication.CreateBuilder(args);
+var connectionString =
+    builder.Configuration
+        .GetConnectionString("SqlServer")
+    ?? throw new InvalidOperationException(
+        "No se encontró la cadena de conexión.");
+
 
 builder.Services.AddControllers();
+builder.Services.AddExceptionHandler<BusinessRuleExceptionHandler>();
+
+builder.Services.AddScoped<IProductoRepository>( 
+    _ => new ProductoRepository(connectionString)
+);
+
+builder.Services.AddScoped<ProductoService>();
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Angular", policy =>
@@ -15,8 +35,11 @@ builder.Services.AddCors(options =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-var app = builder.Build();
+builder.Services.AddExceptionHandler<BusinessRuleExceptionHandler>();
+builder.Services.AddProblemDetails();
 
+var app = builder.Build();
+app.UseExceptionHandler();
 app.UseHttpsRedirection();
 
 if (app.Environment.IsDevelopment())

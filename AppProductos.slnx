@@ -1,3 +1,7 @@
 <Solution>
   <Project Path="AppProductos.Api/AppProductos.Api.csproj" />
+  <Project Path="AppProductos.Application/AppProductos.Application.csproj" />
+  <Project Path="AppProductos.Domain/AppProductos.Domain.csproj" />
+  <Project Path="AppProductos.Infrastructure/AppProductos.Infrastructure.csproj" />
+  <Project Path="AppProductos.Tests/AppProductos.Tests.csproj" />
 </Solution>
